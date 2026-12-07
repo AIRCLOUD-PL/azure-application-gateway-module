@@ -55,7 +55,7 @@ resource "azurerm_application_gateway" "main" {
   zones = var.zones
 
   # Enable HTTP2
-  enable_http2 = var.enable_http2
+  http2_enabled = var.enable_http2
 
   # Gateway IP Configurations
   dynamic "gateway_ip_configuration" {
@@ -111,9 +111,9 @@ resource "azurerm_application_gateway" "main" {
   dynamic "ssl_profile" {
     for_each = var.ssl_profiles
     content {
-      name                             = ssl_profile.value.name
-      trusted_client_certificate_names = ssl_profile.value.trusted_client_certificate_names
-      verify_client_cert_issuer_dn     = ssl_profile.value.verify_client_cert_issuer_dn
+      name                                = ssl_profile.value.name
+      trusted_client_certificate_names    = ssl_profile.value.trusted_client_certificate_names
+      verify_client_certificate_issuer_dn = ssl_profile.value.verify_client_cert_issuer_dn
 
       dynamic "ssl_policy" {
         for_each = ssl_profile.value.ssl_policy != null ? [1] : []
@@ -383,11 +383,10 @@ resource "azurerm_monitor_diagnostic_setting" "diagnostic_settings" {
     }
   }
 
-  dynamic "metric" {
-    for_each = each.value.metrics
+  dynamic "enabled_metric" {
+    for_each = [for m in each.value.metrics : m if m.enabled]
     content {
-      category = metric.value.category
-      enabled  = metric.value.enabled
+      category = enabled_metric.value.category
     }
   }
 }

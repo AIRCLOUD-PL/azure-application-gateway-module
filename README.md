@@ -4,7 +4,7 @@
 
 # azure-application-gateway-module
 
-**Azure Application Gateway Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure Application Gateway Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-application-gateway-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-application-gateway-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -45,7 +45,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "application_gateway" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-application-gateway-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-application-gateway-module.git?ref=v2.0.0"
 
   # required inputs
   backend_address_pools      = {}
@@ -66,7 +66,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "application_gateway" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-application-gateway-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-application-gateway-module.git?ref=v2.0.0"
 
   # Resource Configuration
   resource_group_name = "rg-app-gateway"
@@ -146,7 +146,7 @@ module "application_gateway" {
 
 ```hcl
 module "application_gateway_waf" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-application-gateway-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-application-gateway-module.git?ref=v2.0.0"
 
   # Resource Configuration
   resource_group_name = "rg-app-gateway-prod"
@@ -352,16 +352,16 @@ This module is licensed under the MIT License.
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
-| <a name="provider_random"></a> [random](#provider\_random) | 3.9.1 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
+| <a name="provider_random"></a> [random](#provider\_random) | n/a |
 
 ## Modules
 
@@ -370,7 +370,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_application_gateway.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/application_gateway) | resource |
 | [azurerm_monitor_diagnostic_setting.diagnostic_settings](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_diagnostic_setting) | resource |
 | [azurerm_policy_definition.app_gateway_ssl_policy](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/policy_definition) | resource |
@@ -388,7 +388,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_application_gateway_name"></a> [application\_gateway\_name](#input\_application\_gateway\_name) | Name of the Application Gateway. If null, will be auto-generated. | `string` | `null` | no |
 | <a name="input_autoscale_configuration"></a> [autoscale\_configuration](#input\_autoscale\_configuration) | Autoscale configuration for the Application Gateway | <pre>object({<br/>    min_capacity = number<br/>    max_capacity = number<br/>  })</pre> | `null` | no |
 | <a name="input_backend_address_pools"></a> [backend\_address\_pools](#input\_backend\_address\_pools) | Backend address pools configuration | <pre>map(object({<br/>    name         = string<br/>    fqdns        = optional(list(string), [])<br/>    ip_addresses = optional(list(string), [])<br/>  }))</pre> | n/a | yes |
@@ -424,7 +424,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_application_gateway_id"></a> [application\_gateway\_id](#output\_application\_gateway\_id) | Application Gateway resource ID |
 | <a name="output_application_gateway_name"></a> [application\_gateway\_name](#output\_application\_gateway\_name) | Application Gateway name |
 | <a name="output_backend_address_pools"></a> [backend\_address\_pools](#output\_backend\_address\_pools) | Backend address pools |
